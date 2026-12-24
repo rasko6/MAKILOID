@@ -233,7 +233,7 @@ function playqueue(){
     console.table(queuelings);
     filesaredisabled = true;
     makispritesanimation();
-    for (let i = 0; i < queuelings.length; i++) {
+    for (let i = 0; i < queuelings.length; i++){
         sounds[queuelings[i]].play();
     }} else {return};
     if (i = queuelings.length){filesaredisabled = false;makisprite.src="maki.png";}
