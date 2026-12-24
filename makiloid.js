@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", function () {
     setTimeout(() => {
         document.getElementById('thisthingsayingloadingorclicktopay').textContent = "Click to play"
         obarlaydissmissable = true; 
-    }, 100)
+    }, 400)
 });
 
 document.getElementById('obarlay').addEventListener('click', () => {
