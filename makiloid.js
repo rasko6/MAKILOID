@@ -215,9 +215,12 @@ document.querySelectorAll('.buffon').forEach(el => {
 if (!new Date().getFullYear() == "2026"){document.getElementById('addDate').textContent=("(c) rassolnek 2026 - " + new Date().getFullYear());}else{console.log('Year still 2026')}
 
 function playqueue(){
+    //CHANGE CHANGE CHANGE LATERRRRs
     document.getElementById('files').disabled=true;
-    queuelings
-    // plan: disable 
+    makispritesanimation();
+    for (let i = 0; i < queuelings.length; i++) {
+        setTimeout(() => {sounds[queuelings[i]].play();}, 200)
+    };
 }
 
 document.querySelectorAll('.buffon').forEach(el => {
@@ -233,11 +236,6 @@ document.querySelectorAll('.buffon').forEach(el => {
                 easing: 'ease-out',
             }
         )
-        makispritesanimation();
-        sounds[el.dataset.sample].play();
-        setTimeout(() => {
-            makisprite.src = "maki.png";
-        }, 500);
     });
 });
 
