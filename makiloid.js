@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", function () {
     setTimeout(() => {
         document.getElementById('thisthingsayingloadingorclicktopay').textContent = "Click to play"
         obarlaydissmissable = true; 
-    }, 300)
+    }, 100)
 });
 
 document.getElementById('obarlay').addEventListener('click', () => {
@@ -25,8 +25,8 @@ function makispritesanimation(){
         { transform: 'translateY(0px)' },
     ],
     {
-            duration: 400,
-            easing: 'ease-out'
+        duration: 400,
+        easing: 'ease-out'
     }
     );
     document.getElementById('chibi').animate(
