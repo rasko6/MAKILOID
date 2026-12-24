@@ -4,7 +4,6 @@ const queuelings = [];
 let filesaredisabled = false;
 let obarlaydissmissable = false;
 let canTouch = true;
-
 const sounds = {
     br1: new Audio('voice/br1.wav'),
     br2: new Audio('voice/br2.wav'),
@@ -145,6 +144,10 @@ const sounds = {
     zyu: new Audio('voice/zyu.wav'),
 };
 
+function timeoutthing(numberincreasing){
+    setTimeout(()=>{sounds[queuelings[numberincreasing]].play();}, 600);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
     console.log("DOM Content Loaded")
     setTimeout(() => {
@@ -230,23 +233,16 @@ document.querySelectorAll('.buffon').forEach(el => {
 if (!new Date().getFullYear() == "2026"){document.getElementById('addDate').textContent=("(c) rassolnek 2026 - " + new Date().getFullYear());}else{console.log('Year still 2026')}
 
 function playqueue(){
-    //placeholder
-    if (!queuelings.length==0){
+    if (queuelings.length>0){
+    let numberincreasing = 1;
     filesaredisabled = true;
     makisprite.src = "makispeak.png";
     makispritesanimation();
     sounds[queuelings[0]].play();
-    setTimeout(()=>{sounds[queuelings[1]].play();}, 400);
-    setTimeout(()=>{sounds[queuelings[2]].play();}, 400);
-    setTimeout(()=>{sounds[queuelings[3]].play();}, 400);
-    setTimeout(()=>{sounds[queuelings[4]].play();}, 400);
-    setTimeout(()=>{sounds[queuelings[5]].play();}, 400);
-    setTimeout(()=>{sounds[queuelings[6]].play();}, 400);
-    setTimeout(()=>{sounds[queuelings[7]].play();}, 400);
-    setTimeout(()=>{sounds[queuelings[8]].play();}, 400);
-    setTimeout(()=>{sounds[queuelings[9]].play();}, 400);
-    setTimeout(()=>{sounds[queuelings[10]].play();}, 400);
-    setTimeout(()=>{sounds[queuelings[11]].play();}, 400);
-    setTimeout(()=>{sounds[queuelings[12]].play();}, 400);  
-    if (i >= queuelings.length) {makisprite.src = "maki.png"; filesaredisabled = false;
-}}}
+    setTimeout(()=>{sounds[queuelings[1]].play();}, 600);
+    while (!numberincreasing >= queuelings.length) {
+        numberincreasing =+ numberincreasing;
+        timeoutthing(numberincreasing);
+    };
+    if (numberincreasing >= queuelings.length){makisprite.src = "maki.png"; filesaredisabled = false;}
+}}
