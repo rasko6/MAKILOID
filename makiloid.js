@@ -240,19 +240,3 @@ function playqueue(){
     }} else {return};
     if (i = queuelings.length){filesaredisabled = false;makisprite.src="maki.png";}
 }
-
-document.querySelectorAll('.buffon').forEach(el => {
-    el.addEventListener('mouseover', () => {
-        if (!filesaredisabled){
-        el.animate(
-            [
-                { transform: 'translateY(0px)' },
-                { transform: 'translateY(-5px)' },
-                { transform: 'translateY(0px)' },
-            ],
-            {
-                duration: 400,
-                easing: 'ease-out',
-            }
-        )
-}})})
