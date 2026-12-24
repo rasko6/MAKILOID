@@ -144,10 +144,6 @@ const sounds = {
     zyu: new Audio('voice/zyu.wav'),
 };
 
-function timeoutthing(numberincreasing){
-    setTimeout(()=>{sounds[queuelings[numberincreasing]].play();}, 800);
-}
-
 document.addEventListener("DOMContentLoaded", function () {
     console.log("DOM Content Loaded")
     setTimeout(() => {
@@ -245,26 +241,11 @@ function playqueue(){
     makispritesanimation();
     sounds[queuelings[0]].play();
     setTimeout(()=>{sounds[queuelings[1]].play();}, 600);
-    timeoutthing(numberincreasing + 1);
-    timeoutthing(numberincreasing + 1);
-    timeoutthing(numberincreasing + 1);
-    timeoutthing(numberincreasing + 1);
-    timeoutthing(numberincreasing + 1);
-    timeoutthing(numberincreasing + 1);
-    timeoutthing(numberincreasing + 1);
-    timeoutthing(numberincreasing + 1);
-    timeoutthing(numberincreasing + 1);
-    timeoutthing(numberincreasing + 1);
-    timeoutthing(numberincreasing + 1);
-    timeoutthing(numberincreasing + 1);
-    timeoutthing(numberincreasing + 1);
-    timeoutthing(numberincreasing + 1);
-    timeoutthing(numberincreasing + 1);
-    timeoutthing(numberincreasing + 1);
-    timeoutthing(numberincreasing + 1);
-    timeoutthing(numberincreasing + 1);
-    timeoutthing(numberincreasing + 1);
-    timeoutthing(numberincreasing + 1);
-    timeoutthing(numberincreasing + 1);
-    } else {};
+    setTimeout(()=>{sounds[queuelings[2]].play();}, 600);
+    setTimeout(()=>{sounds[queuelings[3]].play();}, 600);
+    setTimeout(()=>{sounds[queuelings[4]].play();}, 600);
+    setTimeout(()=>{sounds[queuelings[5]].play();}, 600);
+    setTimeout(()=>{sounds[queuelings[6]].play();}, 600);
+    setTimeout(()=>{sounds[queuelings[7]].play();}, 600);
+    };
 }
