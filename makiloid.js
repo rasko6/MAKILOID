@@ -236,6 +236,7 @@ function playqueue(){
     for (let i = 0; i < queuelings.length; i++) {
         sounds[queuelings[i]].play();
     }} else {return};
+    if (i = queuelings.length){filesaredisabled = false;makisprite.src="maki.png";}
 }
 
 document.querySelectorAll('.buffon').forEach(el => {
