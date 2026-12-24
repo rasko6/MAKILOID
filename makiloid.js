@@ -1,6 +1,7 @@
 makisprite=document.getElementById('maki');
 let p = document.createElement("p");
 const queuelings = [];
+let filesaredisabled = false;
 
 function makispritesanimation(){
     makisprite.src = "makispeak.png";
@@ -195,6 +196,7 @@ document.getElementById('chibi').addEventListener('click', () => {
 
 document.querySelectorAll('.buffon').forEach(el => {
     el.addEventListener('click', () => {
+        if (!filesaredisabled){
         el.animate(
             [
                 { transform: 'scale(1.0)' },
@@ -209,14 +211,14 @@ document.querySelectorAll('.buffon').forEach(el => {
         queuelings.push(el.textContent);
         console.log(queuelings);
         document.getElementById('precontainerr').append(el, p)
-    });
+    }});
 });
 
 if (!new Date().getFullYear() == "2026"){document.getElementById('addDate').textContent=("(c) rassolnek 2026 - " + new Date().getFullYear());}else{console.log('Year still 2026')}
 
 function playqueue(){
     //CHANGE CHANGE CHANGE LATERRRRs
-    document.getElementById('files').disabled=true;
+    filesaredisabled = true;
     makispritesanimation();
     for (let i = 0; i < queuelings.length; i++) {
         setTimeout(() => {sounds[queuelings[i]].play();}, 200)
@@ -225,6 +227,7 @@ function playqueue(){
 
 document.querySelectorAll('.buffon').forEach(el => {
     el.addEventListener('mouseover', () => {
+        if (!filesaredisabled){
         el.animate(
             [
                 { transform: 'translateY(0px)' },
@@ -236,6 +239,4 @@ document.querySelectorAll('.buffon').forEach(el => {
                 easing: 'ease-out',
             }
         )
-    });
-});
-
+}})})
