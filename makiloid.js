@@ -230,27 +230,23 @@ document.querySelectorAll('.buffon').forEach(el => {
 if (!new Date().getFullYear() == "2026"){document.getElementById('addDate').textContent=("(c) rassolnek 2026 - " + new Date().getFullYear());}else{console.log('Year still 2026')}
 
 function playqueue(){
+    //placeholder
     if (!queuelings.length==0){
     filesaredisabled = true;
     makisprite.src = "makispeak.png";
     makispritesanimation();
-    let i = 0;
-    while (i < queuelings.length) {
-        setTimeout(() => {
-            i += 1;
-            sounds[queuelings[i]].play();  
-        });
-    };
-}}
-
-//function playqueue(){
-//    if (!queuelings.length==0){
-//    console.table(queuelings);
-//    filesaredisabled = true;
-//    makisprite.src = "makispeak.png";
-//    makispritesanimation();
-//    for (let i = 0; i < queuelings.length; i++){
-//        sounds[queuelings[i]].play();
-//    }} else {return};
-//    if (i = queuelings.length){filesaredisabled = false;makisprite.src="maki.png";}
-//}
+    sounds[queuelings[0]].play();
+    setTimeout(()=>{sounds[queuelings[1]].play();}, 400);
+    setTimeout(()=>{sounds[queuelings[2]].play();}, 400);
+    setTimeout(()=>{sounds[queuelings[3]].play();}, 400);
+    setTimeout(()=>{sounds[queuelings[4]].play();}, 400);
+    setTimeout(()=>{sounds[queuelings[5]].play();}, 400);
+    setTimeout(()=>{sounds[queuelings[6]].play();}, 400);
+    setTimeout(()=>{sounds[queuelings[7]].play();}, 400);
+    setTimeout(()=>{sounds[queuelings[8]].play();}, 400);
+    setTimeout(()=>{sounds[queuelings[9]].play();}, 400);
+    setTimeout(()=>{sounds[queuelings[10]].play();}, 400);
+    setTimeout(()=>{sounds[queuelings[11]].play();}, 400);
+    setTimeout(()=>{sounds[queuelings[12]].play();}, 400);  
+    if (i >= queuelings.length) {makisprite.src = "maki.png"; filesaredisabled = false;
+}}}
