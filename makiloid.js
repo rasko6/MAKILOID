@@ -188,6 +188,11 @@ function makispritesanimation(){
 );
 };
 
+function terminatorBrrrr(){
+    makisprite.src = "maki.png";
+    filesaredisabled = false;
+}
+
 document.getElementById('chibi').addEventListener('click', () => {
     if (canTouch){
         sounds["fu"].play();
@@ -240,10 +245,26 @@ function playqueue(){
     makispritesanimation();
     sounds[queuelings[0]].play();
     setTimeout(()=>{sounds[queuelings[1]].play();}, 600);
-    while (!numberincreasing >= queuelings.length) {
-        numberincreasing =+ numberincreasing;
-        console.log(numberincreasing);
-        timeoutthing(numberincreasing);
-        if (numberincreasing >= queuelings.length){makisprite.src = "maki.png"; filesaredisabled = false;}
-    };
-}}
+    timeoutthing(numberincreasing + 1);
+    timeoutthing(numberincreasing + 1);
+    timeoutthing(numberincreasing + 1);
+    timeoutthing(numberincreasing + 1);
+    timeoutthing(numberincreasing + 1);
+    timeoutthing(numberincreasing + 1);
+    timeoutthing(numberincreasing + 1);
+    timeoutthing(numberincreasing + 1);
+    timeoutthing(numberincreasing + 1);
+    timeoutthing(numberincreasing + 1);
+    timeoutthing(numberincreasing + 1);
+    timeoutthing(numberincreasing + 1);
+    timeoutthing(numberincreasing + 1);
+    timeoutthing(numberincreasing + 1);
+    timeoutthing(numberincreasing + 1);
+    timeoutthing(numberincreasing + 1);
+    timeoutthing(numberincreasing + 1);
+    timeoutthing(numberincreasing + 1);
+    timeoutthing(numberincreasing + 1);
+    timeoutthing(numberincreasing + 1);
+    timeoutthing(numberincreasing + 1);
+    } else {};
+}
