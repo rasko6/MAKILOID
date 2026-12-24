@@ -2,6 +2,19 @@ makisprite=document.getElementById('maki');
 let p = document.createElement("p");
 const queuelings = [];
 let filesaredisabled = false;
+let obarlaydissmissable = false;
+
+document.addEventListener("DOMContentLoaded", function () {
+    console.log("DOM Content Loaded")
+    setTimeout(() => {
+        document.getElementById('thisthingsayingloadingorclicktopay').textContent = "Click to play"
+        obarlaydissmissable = true; 
+    }, 300)
+});
+
+document.getElementById('obarlay').addEventListener('click', () => {
+    if (obarlaydissmissable = true){document.getElementById('obarlay').style.display="none"}
+});
 
 function makispritesanimation(){
     makisprite.src = "makispeak.png";
