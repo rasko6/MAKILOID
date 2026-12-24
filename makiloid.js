@@ -231,12 +231,26 @@ if (!new Date().getFullYear() == "2026"){document.getElementById('addDate').text
 
 function playqueue(){
     if (!queuelings.length==0){
-    console.table(queuelings);
     filesaredisabled = true;
     makisprite.src = "makispeak.png";
     makispritesanimation();
-    for (let i = 0; i < queuelings.length; i++){
-        sounds[queuelings[i]].play();
-    }} else {return};
-    if (i = queuelings.length){filesaredisabled = false;makisprite.src="maki.png";}
-}
+    let i = 0;
+    while (i < queuelings.length) {
+        setTimeout(() => {
+            i += 1;
+            sounds[queuelings[i]].play();  
+        });
+    };
+}}
+
+//function playqueue(){
+//    if (!queuelings.length==0){
+//    console.table(queuelings);
+//    filesaredisabled = true;
+//    makisprite.src = "makispeak.png";
+//    makispritesanimation();
+//    for (let i = 0; i < queuelings.length; i++){
+//        sounds[queuelings[i]].play();
+//    }} else {return};
+//    if (i = queuelings.length){filesaredisabled = false;makisprite.src="maki.png";}
+//}
