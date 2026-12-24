@@ -145,7 +145,7 @@ const sounds = {
 };
 
 function timeoutthing(numberincreasing){
-    setTimeout(()=>{sounds[queuelings[numberincreasing]].play();}, 600);
+    setTimeout(()=>{sounds[queuelings[numberincreasing]].play();}, 800);
 }
 
 document.addEventListener("DOMContentLoaded", function () {
