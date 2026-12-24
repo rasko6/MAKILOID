@@ -242,7 +242,8 @@ function playqueue(){
     setTimeout(()=>{sounds[queuelings[1]].play();}, 600);
     while (!numberincreasing >= queuelings.length) {
         numberincreasing =+ numberincreasing;
+        console.log(numberincreasing);
         timeoutthing(numberincreasing);
+        if (numberincreasing >= queuelings.length){makisprite.src = "maki.png"; filesaredisabled = false;}
     };
-    if (numberincreasing >= queuelings.length){makisprite.src = "maki.png"; filesaredisabled = false;}
 }}
