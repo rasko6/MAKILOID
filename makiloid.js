@@ -3,45 +3,6 @@ let p = document.createElement("p");
 const queuelings = [];
 let filesaredisabled = false;
 let obarlaydissmissable = false;
-
-document.addEventListener("DOMContentLoaded", function () {
-    console.log("DOM Content Loaded")
-    setTimeout(() => {
-        document.getElementById('thisthingsayingloadingorclicktopay').textContent = "Click to play"
-        obarlaydissmissable = true; 
-    }, 400)
-});
-
-document.getElementById('obarlay').addEventListener('click', () => {
-    if (obarlaydissmissable = true){document.getElementById('obarlay').style.display="none"}
-});
-
-function makispritesanimation(){
-    makisprite.src = "makispeak.png";
-    makisprite.animate(
-    [
-        { transform: 'translateY(0px)'},
-        { transform: 'translateY(-10px)'},
-        { transform: 'translateY(0px)' },
-    ],
-    {
-        duration: 400,
-        easing: 'ease-out'
-    }
-    );
-    document.getElementById('chibi').animate(
-    [
-        { transform: 'translateY(0px)' },
-        { transform: 'translateY(-15px)' },
-        { transform: 'translateY(0px)' },
-    ],
-    {
-        duration: 400,
-        easing: 'ease-out',
-    }
-);
-};
-
 let canTouch = true;
 
 const sounds = {
@@ -184,6 +145,46 @@ const sounds = {
     zyu: new Audio('voice/zyu.wav'),
 };
 
+document.addEventListener("DOMContentLoaded", function () {
+    console.log("DOM Content Loaded")
+    setTimeout(() => {
+        document.getElementById('thisthingsayingloadingorclicktopay').textContent = "Click to play"
+        obarlaydissmissable = true; 
+    }, 400)
+});
+
+document.getElementById('obarlay').addEventListener('click', () => {
+    if (obarlaydissmissable){
+        document.getElementById('obarlay').style.display="none"
+    }
+    if (!obarlaydissmissable){}
+});
+
+function makispritesanimation(){
+    makisprite.animate(
+    [
+        { transform: 'translateY(0px)'},
+        { transform: 'translateY(-10px)'},
+        { transform: 'translateY(0px)' },
+    ],
+    {
+        duration: 400,
+        easing: 'ease-out'
+    }
+    );
+    document.getElementById('chibi').animate(
+    [
+        { transform: 'translateY(0px)' },
+        { transform: 'translateY(-15px)' },
+        { transform: 'translateY(0px)' },
+    ],
+    {
+        duration: 400,
+        easing: 'ease-out',
+    }
+);
+};
+
 document.getElementById('chibi').addEventListener('click', () => {
     if (canTouch){
         sounds["fu"].play();
@@ -232,6 +233,7 @@ function playqueue(){
     if (!queuelings.length==0){
     console.table(queuelings);
     filesaredisabled = true;
+    makisprite.src = "makispeak.png";
     makispritesanimation();
     for (let i = 0; i < queuelings.length; i++){
         sounds[queuelings[i]].play();
