@@ -1,5 +1,4 @@
 makisprite=document.getElementById('maki');
-let p = document.createElement("p");
 const queuelings = [];
 let filesaredisabled = false;
 let obarlaydissmissable = false;
@@ -144,6 +143,15 @@ const sounds = {
     zyu: new Audio('voice/zyu.wav'),
 };
 
+function sleep(milliseconds) {
+  var start = new Date().getTime();
+  for (var i = 0; i < 1e7; i++) {
+    if ((new Date().getTime() - start) > milliseconds){
+      break;
+    }
+  }
+}
+
 document.addEventListener("DOMContentLoaded", function () {
     console.log("DOM Content Loaded")
     setTimeout(() => {
@@ -227,7 +235,7 @@ document.querySelectorAll('.buffon').forEach(el => {
             }
         )
         queuelings.push(el.textContent);
-        document.getElementById('precontainerr').append(el, p)
+        document.createTextNode(el.textContent);
     }});
 });
 
@@ -235,31 +243,24 @@ if (!new Date().getFullYear() == "2026"){document.getElementById('addDate').text
 
 function playqueue(){
     if (queuelings.length>0){
+    console.log("Started playing queue");
+    console.log("Queue entries: "+queuelings.length);
     let numberincreasing = 1;
     filesaredisabled = true;
     makisprite.src = "makispeak.png";
     makispritesanimation();
     sounds[queuelings[0]].play();
-    setTimeout(()=>{sounds[queuelings[1]].play();
-        setTimeout(()=>{sounds[queuelings[2]].play();
-            setTimeout(()=>{sounds[queuelings[3]].play();
-                setTimeout(()=>{sounds[queuelings[4]].play();
-                    setTimeout(()=>{sounds[queuelings[5]].play();
-                        setTimeout(()=>{sounds[queuelings[6]].play();
-                              setTimeout(()=>{sounds[queuelings[7]].play();
-                                setTimeout(()=>{sounds[queuelings[8]].play();
-                                    setTimeout(()=>{sounds[queuelings[9]].play();
-                                        setTimeout(()=>{sounds[queuelings[10]].play();
-                                            setTimeout(()=>{sounds[queuelings[11]].play();
-                                                setTimeout(()=>{sounds[queuelings[12]].play();}, 600);
-                                            }, 600);
-                                        }, 600);
-                                    }, 600);
-                                }, 600);
-                              }, 600);
-                        }, 600);
-                    }, 600);
-                }, 600);
-            }, 600);}, 600);}, 600);
-    };
+    
+    while (!numberincreasing >= queuelings.length) {
+        sleep(400);
+        sounds[queuelings[numberincreasing]].play()
+        numberincreasing =+ 1;
+        console.log("numberincreasing value: "+numberincreasing);
+    }
+    if (numberincreasing >= queuelings.length){
+        makispritesanimation();
+        filesaredisabled = false;
+        makisprite.src = "maki.png";
+    }
+    } else {return};
 }
