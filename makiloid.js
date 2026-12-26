@@ -1,8 +1,8 @@
-makisprite=document.getElementById('maki');
-const queuelings = [];
+makisprite=document.getElementById('maki'); //a picture of the singer
+const queuelings = []; //there go phonemes entered by client
 let filesaredisabled = false;
 let obarlaydissmissable = false;
-let canTouch = true;
+let canTouch = true; //for booping delay on chibi
 
 const sounds = {
     br1: new Audio('voice/br1.wav'),
@@ -148,7 +148,7 @@ function sleep(milliseconds) {
   var start = new Date().getTime();
   for (var i = 0; i < 1e7; i++) {
     if ((new Date().getTime() - start) > milliseconds){
-      break;
+      break; // for times when im lazy about set timeouts
     }
   }
 }
@@ -202,12 +202,12 @@ function terminatorBrrrr(){
 document.getElementById('pretoolbar').animate(
     [
         { transform: "translateY(0px)"},
-        { transform: "translateY(-3px)"},
+        { transform: "translateY(-2px)"},
         { transform: "translateY(0px)"},
     ],
     {
-        duration: 1200,
-        easing: 'linear',
+        duration: 1500,
+        easing: 'ease-out',
         iterations: Infinity,
     }
 )
@@ -215,12 +215,12 @@ document.getElementById('pretoolbar').animate(
 document.getElementById('files').animate(
     [
         { transform: "translateY(0px)"},
-        { transform: "translateY(-3px)"},
+        { transform: "translateY(-2px)"},
         { transform: "translateY(0px)"},
     ],
     {
-        duration: 1200,
-        easing: 'linear',
+        duration: 1500,
+        easing: 'ease-out',
         iterations: Infinity,
     }
 )
