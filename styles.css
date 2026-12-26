@@ -67,7 +67,7 @@ body{
     max-height: max-content;
     overflow: auto;
 }
-.pretoolbar{
+#pretoolbar{
     height: 25px;
     background-color: #FFF6F0;
     color: #2B2B2B;

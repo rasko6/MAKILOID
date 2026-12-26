@@ -168,6 +168,7 @@ document.getElementById('obarlay').addEventListener('click', () => {
 });
 
 function makispritesanimation(){
+    makisprite.src = "makispeak.png";
     makisprite.animate(
     [
         { transform: 'translateY(0px)'},
@@ -196,6 +197,32 @@ function terminatorBrrrr(){
     makisprite.src = "maki.png";
     filesaredisabled = false;
 }
+
+document.getElementById('pretoolbar').animate(
+    [
+        { transform: "translateY(0px)"},
+        { transform: "translateY(-3px)"},
+        { transform: "translateY(0px)"},
+    ],
+    {
+        duration: 1200,
+        easing: 'linear',
+        iterations: Infinity,
+    }
+)
+
+document.getElementById('files').animate(
+    [
+        { transform: "translateY(0px)"},
+        { transform: "translateY(-3px)"},
+        { transform: "translateY(0px)"},
+    ],
+    {
+        duration: 1200,
+        easing: 'linear',
+        iterations: Infinity,
+    }
+)
 
 document.getElementById('chibi').addEventListener('click', () => {
     if (canTouch){
@@ -235,7 +262,8 @@ document.querySelectorAll('.buffon').forEach(el => {
             }
         )
         queuelings.push(el.textContent);
-        document.createTextNode(el.textContent);
+        var newnwenwenwe = document.getElementById('containerr').appendChild;
+        newnwenwenwe.innerHTML=(el.textContent);
     }});
 });
 
@@ -243,25 +271,24 @@ if (!new Date().getFullYear() == "2026"){document.getElementById('addDate').text
 
 function playqueue(){
     if (queuelings.length>0){
-    makisprite.src = "makispeak.png";
+    sounds[queuelings[0]].play();
+    filesaredisabled = true;
     makispritesanimation();
     console.log("Started playing queue");
     console.log("Queue entries: "+queuelings.length);
     let numberincreasing = 1;
-    filesaredisabled = true;
-    sounds[queuelings[0]].play();
-    for (!numberincreasing >= queuelings.length; numberincreasing =+ 1;){
+    while (!numberincreasing >= queuelings.length){
+        sleep(500);
         makispritesanimation();
         var currentChan = sounds[queuelings[numberincreasing]];
         currentChan.play();
-        sleep(900); 
         console.log("numberincreasing value: "+numberincreasing);
+        numberincreasing =+ 1;
     };
 
     if (numberincreasing >= queuelings.length){
         makispritesanimation();
-        filesaredisabled = false;
-        makisprite.src = "maki.png";
+        terminatorBrrrr();
     }
-    } else {return};
+    } else {alert("No data in the queue.");};
 }
