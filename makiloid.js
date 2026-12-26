@@ -3,6 +3,7 @@ const queuelings = [];
 let filesaredisabled = false;
 let obarlaydissmissable = false;
 let canTouch = true;
+
 const sounds = {
     br1: new Audio('voice/br1.wav'),
     br2: new Audio('voice/br2.wav'),
