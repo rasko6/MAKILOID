@@ -157,7 +157,7 @@ document.addEventListener("DOMContentLoaded", function () {
     setTimeout(() => {
         document.getElementById('thisthingsayingloadingorclicktopay').textContent = "Click to play"
         obarlaydissmissable = true; 
-    }, 400)
+    }, 900)
 });
 
 document.getElementById('obarlay').addEventListener('click', () => {
@@ -243,20 +243,21 @@ if (!new Date().getFullYear() == "2026"){document.getElementById('addDate').text
 
 function playqueue(){
     if (queuelings.length>0){
+    makisprite.src = "makispeak.png";
+    makispritesanimation();
     console.log("Started playing queue");
     console.log("Queue entries: "+queuelings.length);
     let numberincreasing = 1;
     filesaredisabled = true;
-    makisprite.src = "makispeak.png";
-    makispritesanimation();
     sounds[queuelings[0]].play();
-    
-    while (!numberincreasing >= queuelings.length) {
-        sleep(400);
-        sounds[queuelings[numberincreasing]].play()
-        numberincreasing =+ 1;
+    for (!numberincreasing >= queuelings.length; numberincreasing =+ 1;){
+        makispritesanimation();
+        var currentChan = sounds[queuelings[numberincreasing]];
+        currentChan.play();
+        sleep(900); 
         console.log("numberincreasing value: "+numberincreasing);
-    }
+    };
+
     if (numberincreasing >= queuelings.length){
         makispritesanimation();
         filesaredisabled = false;
