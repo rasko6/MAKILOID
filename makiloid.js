@@ -277,18 +277,19 @@ function playqueue(){
     console.log("Started playing queue");
     console.log("Queue entries: "+queuelings.length);
     let numberincreasing = 1;
-    while (!numberincreasing >= queuelings.length){
-        sleep(500);
-        makispritesanimation();
-        var currentChan = sounds[queuelings[numberincreasing]];
-        currentChan.play();
-        console.log("numberincreasing value: "+numberincreasing);
-        numberincreasing =+ 1;
-    };
 
-    if (numberincreasing >= queuelings.length){
-        makispritesanimation();
-        terminatorBrrrr();
-    }
+    while (!numberincreasing >= queuelings.length){
+            sleep(500);
+            var currentChan = sounds[queuelings[numberincreasing]];
+            currentChan.play();
+            makispritesanimation();
+            console.log("numberincreasing value: "+numberincreasing);
+            numberincreasing =+ 1;
+            if (numberincreasing >= queuelings.length){
+                makispritesanimation();
+                terminatorBrrrr();
+                break;
+            }
+    };
     } else {alert("No data in the queue.");};
 }
